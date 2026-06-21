@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../widgets/custom_button.dart';
 import 'dashboard_page.dart';
 
@@ -68,20 +69,26 @@ class _LoginPageState extends State<LoginPage> {
                   // LOGO + TITLE
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
-                      CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Icon(
-                          Icons.account_balance_wallet,
-                          color: Colors.orange,
+                    children: [
+                      Container(
+                        width: 38,
+                        height: 38,
+                        padding: const EdgeInsets.all(6),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: SvgPicture.asset(
+                          'assets/icons/wallet_logo.svg',
                         ),
                       ),
-                      SizedBox(width: 10),
-                      Text(
+                      const SizedBox(width: 10),
+                      const Text(
                         "KeuanganKU",
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
+                          fontSize: 22,
                         ),
                       ),
                     ],
@@ -124,9 +131,20 @@ class _LoginPageState extends State<LoginPage> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Center(
-                              child: Text(
-                                "Masuk dengan Instagram",
-                                style: TextStyle(color: Colors.white),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.camera_alt_outlined,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    "Masuk dengan Instagram",
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -140,7 +158,18 @@ class _LoginPageState extends State<LoginPage> {
                               minimumSize: const Size(double.infinity, 45),
                             ),
                             onPressed: () {},
-                            child: const Text("Masuk dengan Facebook"),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.facebook,
+                                  color: Colors.white,
+                                  size: 18,
+                                ),
+                                SizedBox(width: 8),
+                                Text("Masuk dengan Facebook"),
+                              ],
+                            ),
                           ),
 
                           const SizedBox(height: 10),
@@ -148,11 +177,25 @@ class _LoginPageState extends State<LoginPage> {
                           // 🔘 EMAIL
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.grey,
+                              backgroundColor: Colors.grey.shade300,
                               minimumSize: const Size(double.infinity, 45),
                             ),
                             onPressed: () {},
-                            child: const Text("Lanjut Dengan Email"),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.email_outlined,
+                                  color: Colors.black87,
+                                  size: 18,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  "Lanjut Dengan Email",
+                                  style: TextStyle(color: Colors.black87),
+                                ),
+                              ],
+                            ),
                           ),
 
                           const SizedBox(height: 20),
@@ -222,8 +265,25 @@ class _LoginPageState extends State<LoginPage> {
 
                           const SizedBox(height: 10),
 
-                          const Center(
-                            child: Text("Belum punya akun? Daftar sekarang"),
+                          Center(
+                            child: RichText(
+                              text: TextSpan(
+                                style: const TextStyle(
+                                  color: Colors.black87,
+                                  fontSize: 13,
+                                ),
+                                children: [
+                                  const TextSpan(text: "Belum punya akun? "),
+                                  TextSpan(
+                                    text: "Daftar sekarang",
+                                    style: TextStyle(
+                                      color: Colors.teal.shade700,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                       ),
